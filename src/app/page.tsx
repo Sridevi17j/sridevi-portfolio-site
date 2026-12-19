@@ -7,31 +7,46 @@ const LINKS = {
   medium: "https://medium.com/@sridevi17j",
 };
 
-// The timeline axis runs from 2006 to the end of 2026. A bar covers whole
-// calendar years: it starts at the first year listed and ends after the last.
-const AXIS_START = 2006;
-const AXIS_END = 2027;
-const AXIS_TICKS = [2006, 2010, 2015, 2020, 2025];
+const NAV = [
+  { href: "#about", label: "About" },
+  { href: "#products", label: "Products" },
+  { href: "#experience", label: "Experience" },
+  { href: "#expertise", label: "Expertise" },
+  { href: "#recognition", label: "Recognition" },
+];
 
-type Span = {
-  period: string;
-  name: string;
-  role: string;
-  from: number;
-  to: number;
-  kind: "work" | "study" | "now";
-};
+const STATS = [
+  { value: "16 years", label: "in technology, from middleware to AI" },
+  { value: "2 products", label: "ProMarshal AI and TutorMa" },
+  { value: "Silver Prize", label: "Innovate.DTCC AI-Powered Hackathon, 2025" },
+];
 
-const CAREER: Span[] = [
-  { period: "2026 to now", name: "PiHive Technologies", role: "Founder", from: 2026, to: 2027, kind: "now" },
-  { period: "2024 to 2026", name: "Go To Market", role: "AI Engineer", from: 2024, to: 2027, kind: "work" },
-  { period: "2023 to 2024", name: "Tcare", role: "Machine Learning Engineer", from: 2023, to: 2025, kind: "work" },
-  { period: "2023", name: "Codincity", role: "AI Consultant", from: 2023, to: 2024, kind: "work" },
-  { period: "2022 to 2023", name: "iNeuron and Grroom", role: "Machine Learning Intern", from: 2022, to: 2024, kind: "work" },
-  { period: "2017 to 2019", name: "Roever Engineering College", role: "M.E. Computer Science", from: 2017, to: 2020, kind: "study" },
-  { period: "2015 to 2017", name: "HCL", role: "Technical Specialist", from: 2015, to: 2018, kind: "work" },
-  { period: "2010 to 2015", name: "IBM India Pvt Ltd", role: "Middleware Engineer", from: 2010, to: 2016, kind: "work" },
-  { period: "2006 to 2010", name: "Tagore Engineering College", role: "B.E. Computer Science", from: 2006, to: 2011, kind: "study" },
+const PRODUCTS = [
+  {
+    name: "ProMarshal AI",
+    tag: "Open source",
+    text: "Open-source AI executive assistant for project owners.",
+  },
+  {
+    name: "TutorMa",
+    tag: "Voice-led",
+    text: "Voice-led AI tutor that teaches from a child\u2019s own books.",
+  },
+];
+
+const EXPERIENCE = [
+  { period: "2026 to present", company: "PiHive Technologies", role: "Founder", current: true },
+  { period: "2024 to 2026", company: "Go To Market", role: "AI Engineer" },
+  { period: "2023 to 2024", company: "Tcare", role: "Machine Learning Engineer" },
+  { period: "2023", company: "Codincity", role: "AI Consultant" },
+  { period: "2022 to 2023", company: "iNeuron and Grroom", role: "Machine Learning Intern" },
+  { period: "2015 to 2017", company: "HCL", role: "Technical Specialist" },
+  { period: "2010 to 2015", company: "IBM India Pvt Ltd", role: "Middleware Engineer" },
+];
+
+const EDUCATION = [
+  { degree: "M.E. Computer Science", school: "Roever Engineering College", period: "2017 to 2019" },
+  { degree: "B.E. Computer Science", school: "Tagore Engineering College", period: "2006 to 2010" },
 ];
 
 const EXPERTISE = [
@@ -41,11 +56,9 @@ const EXPERTISE = [
   "Agentic AI",
   "LangGraph",
   "CrewAI",
-  "Inference optimization",
-  "Multi-agent workflows",
+  "Inference Optimization",
+  "Multi-Agent Workflows",
 ];
-
-const pct = (year: number) => ((year - AXIS_START) / (AXIS_END - AXIS_START)) * 100;
 
 export default function Home() {
   return (
@@ -54,147 +67,192 @@ export default function Home() {
         Skip to content
       </a>
 
-      <header className="hero">
-        <div className="hero__inner">
-          <h1 className="hero__name">
-            <span className="hero__line">
-              <span>Sridevi</span>
-            </span>{" "}
-            <span className="hero__line">
-              <span>Panneerselvam</span>
-            </span>
-          </h1>
-          <p className="hero__lede">
-            I build AI products, autonomous agents and workflow automations.
-          </p>
-          <p className="hero__where">Founder of PiHive Technologies, Chennai, India</p>
-          <nav className="hero__links" aria-label="Profiles and contact">
-            <a href={LINKS.linkedin} rel="me noopener">LinkedIn</a>
-            <a href={LINKS.github} rel="me noopener">GitHub</a>
-            <a href={LINKS.medium} rel="me noopener">Medium</a>
-            <a href={`mailto:${LINKS.email}`}>Email</a>
+      <header className="nav">
+        <div className="wrap nav__inner">
+          <a className="nav__brand" href="#top">
+            Sridevi Panneerselvam
+          </a>
+          <nav aria-label="Primary" className="nav__links">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
           </nav>
-          <div className="hero__photo">
-            <Image
-              src="/sridevi.jpg"
-              alt="Portrait of Sridevi Panneerselvam"
-              width={800}
-              height={800}
-              sizes="(min-width: 56rem) 19rem, 12rem"
-              preload
-            />
-          </div>
+          <a className="btn btn--solid btn--small" href="#contact">
+            Contact me
+          </a>
         </div>
       </header>
 
       <main id="main">
-        <section className="block block--about" aria-labelledby="about">
-          <h2 id="about" className="block__title">About</h2>
-          <div className="block__body prose">
-            <p>
-              I am the founder of PiHive Technologies and an AI product builder. I build AI
-              products, autonomous agents and workflow automations using LLMs, RAG, MCP and
-              Python.
-            </p>
-            <p>
-              My work includes building AI SaaS products, fine-tuning and deploying language
-              models, creating private conversational agents, developing Python APIs and hosting
-              AI applications on cloud platforms.
-            </p>
-            <p>
-              I also write about AI engineering and run practical cohorts, webinars and live
-              sessions.
-            </p>
-          </div>
-        </section>
-
-        <section className="block" aria-labelledby="products">
-          <h2 id="products" className="block__title">Products</h2>
-          <div className="block__body products">
-            <article className="product product--lead">
-              <h3>ProMarshal AI</h3>
-              <p>Open-source AI executive assistant for project owners.</p>
-            </article>
-            <article className="product product--second">
-              <h3>TutorMa</h3>
-              <p>Voice-led AI tutor that teaches from a child&rsquo;s own books.</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="block" aria-labelledby="experience">
-          <h2 id="experience" className="block__title">Experience</h2>
-          <div className="block__body">
-            <p className="career__intro">
-              Sixteen years of work, from enterprise middleware to AI agents. Each bar sits on one shared
-              timeline, so you can see how the roles follow each other.
-            </p>
-            <div className="career">
-              <div className="career__axis" aria-hidden="true">
-                {AXIS_TICKS.map((year) => (
-                  <span key={year} style={{ left: `${pct(year)}%` }}>
-                    {year}
-                  </span>
-                ))}
+        <section className="hero" id="top">
+          <div className="wrap hero__inner">
+            <div className="hero__copy">
+              <p className="pill">Founder, PiHive Technologies</p>
+              <h1 className="hero__title">
+                Sridevi Panneerselvam, AI product builder
+              </h1>
+              <p className="hero__lead">
+                I build AI products, autonomous agents and workflow automations using LLMs, RAG,
+                MCP and Python. Based in Chennai, India.
+              </p>
+              <div className="hero__cta">
+                <a className="btn btn--solid" href="#contact">
+                  Get in touch
+                </a>
+                <a className="btn btn--ghost" href={LINKS.linkedin} rel="me noopener">
+                  View LinkedIn
+                </a>
               </div>
-              <ol className="career__list">
-                {CAREER.map((item) => (
-                  <li key={item.name} className={`span span--${item.kind}`}>
-                    <p className="span__period">{item.period}</p>
-                    <p className="span__who">
-                      <strong>{item.name}</strong>
-                      <em>{item.role}</em>
-                    </p>
-                    <div className="span__track" aria-hidden="true">
-                      <span
-                        className="span__bar"
-                        style={{
-                          left: `${pct(item.from)}%`,
-                          width: `${pct(item.to) - pct(item.from)}%`,
-                        }}
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ol>
+            </div>
+            <div className="hero__media">
+              <div className="hero__photo">
+                <Image
+                  src="/sridevi.jpg"
+                  alt="Portrait of Sridevi Panneerselvam"
+                  width={800}
+                  height={800}
+                  sizes="(min-width: 60rem) 24rem, 16rem"
+                  preload
+                />
+              </div>
+            </div>
+          </div>
+          <div className="wrap">
+            <dl className="stats">
+              {STATS.map((s) => (
+                <div key={s.value} className="stats__item">
+                  <dt>{s.value}</dt>
+                  <dd>{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="section" id="about" aria-labelledby="about-h">
+          <div className="wrap split">
+            <div>
+              <h2 id="about-h" className="section__title">About</h2>
+              <p className="section__sub">Building practical AI, and teaching others to do the same.</p>
+            </div>
+            <div className="prose">
+              <p>
+                I am the founder of PiHive Technologies and an AI product builder. I build AI
+                products, autonomous agents and workflow automations using LLMs, RAG, MCP and
+                Python.
+              </p>
+              <p>
+                My experience includes building AI SaaS products, fine-tuning and deploying
+                language models, creating private conversational agents, developing Python APIs
+                and hosting AI applications on cloud platforms.
+              </p>
+              <p>
+                I also write about AI engineering and run practical cohorts, webinars and live
+                sessions.
+              </p>
             </div>
           </div>
         </section>
 
-        <section className="block" aria-labelledby="expertise">
-          <h2 id="expertise" className="block__title">Expertise</h2>
-          <ul className="block__body skills">
-            {EXPERTISE.map((skill) => (
-              <li key={skill}>{skill}</li>
-            ))}
-          </ul>
+        <section className="section section--tint" id="products" aria-labelledby="products-h">
+          <div className="wrap">
+            <h2 id="products-h" className="section__title">Current products</h2>
+            <div className="cards">
+              {PRODUCTS.map((p) => (
+                <article key={p.name} className="card">
+                  <span className="card__tag">{p.tag}</span>
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <section className="block" aria-labelledby="recognition">
-          <h2 id="recognition" className="block__title">Recognition</h2>
-          <div className="block__body prose">
-            <h3 className="award__title">Silver Prize, Innovate.DTCC AI-Powered Hackathon</h3>
-            <p className="award__meta">Cyber security, February 2025</p>
-            <p>
-              Co-developed Cyber Third Eye, a tool that calculates third-party cyber-risk scores.
-              I built the Python backend and a Groq-powered LLM pipeline.
+        <section className="section" id="experience" aria-labelledby="exp-h">
+          <div className="wrap">
+            <h2 id="exp-h" className="section__title">Professional experience</h2>
+            <p className="section__sub">
+              A career spanning AI product development, machine learning, business analysis and
+              enterprise infrastructure, from 2010 to today.
             </p>
+            <ol className="timeline">
+              {EXPERIENCE.map((e) => (
+                <li key={e.company} className={e.current ? "timeline__item is-current" : "timeline__item"}>
+                  <p className="timeline__period">{e.period}</p>
+                  <h3>{e.company}</h3>
+                  <p className="timeline__role">{e.role}</p>
+                </li>
+              ))}
+            </ol>
+
+            <h3 className="subhead">Education</h3>
+            <div className="cards cards--compact">
+              {EDUCATION.map((e) => (
+                <article key={e.degree} className="card card--plain">
+                  <h3>{e.degree}</h3>
+                  <p>{e.school}</p>
+                  <p className="card__meta">{e.period}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--tint" id="expertise" aria-labelledby="skills-h">
+          <div className="wrap">
+            <h2 id="skills-h" className="section__title">Areas of expertise</h2>
+            <ul className="chips">
+              {EXPERTISE.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="section" id="recognition" aria-labelledby="rec-h">
+          <div className="wrap">
+            <h2 id="rec-h" className="section__title">Selected recognition</h2>
+            <article className="award">
+              <p className="award__meta">Cyber security, February 2025</p>
+              <h3>Silver Prize, Innovate.DTCC AI-Powered Hackathon</h3>
+              <p>
+                Co-developed Cyber Third Eye, a tool that calculates third-party cyber-risk
+                scores. I built the Python backend and a Groq-powered LLM pipeline.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="cta" id="contact" aria-labelledby="contact-h">
+          <div className="wrap cta__inner">
+            <h2 id="contact-h">Let&rsquo;s build something together</h2>
+            <p>
+              For AI products, agents, training cohorts or speaking, write to me or connect on
+              LinkedIn.
+            </p>
+            <div className="hero__cta">
+              <a className="btn btn--light" href={`mailto:${LINKS.email}`}>
+                {LINKS.email}
+              </a>
+              <a className="btn btn--outline" href={LINKS.linkedin} rel="me noopener">
+                LinkedIn
+              </a>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="contact">
-        <div className="contact__inner">
-          <h2 className="contact__title">Work with me</h2>
-          <a className="contact__mail" href={`mailto:${LINKS.email}`}>
-            {LINKS.email}
-          </a>
-          <p className="contact__links">
+      <footer className="footer">
+        <div className="wrap footer__inner">
+          <p>&copy; 2026 Sridevi Panneerselvam. Chennai, India.</p>
+          <p className="footer__links">
             <a href={LINKS.linkedin} rel="me noopener">LinkedIn</a>
             <a href={LINKS.github} rel="me noopener">GitHub</a>
             <a href={LINKS.medium} rel="me noopener">Medium</a>
           </p>
-          <p className="contact__where">Chennai, India</p>
         </div>
       </footer>
     </>
